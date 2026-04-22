@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DEC | Domicílio Eletrônico do Cidadão</title>
+    <meta
+      name="description"
+      content="MVP demonstrativo do Domicílio Eletrônico do Cidadão com login mock, comunicações oficiais e painel institucional."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__content">
+          <span class="eyebrow">AGU • LABORI • MVP Front-end</span>
+          <h1>Domicílio Eletrônico do Cidadão</h1>
+          <p class="hero__lead">
+            Uma experiência digital simples, acessível e juridicamente confiável
+            para aproximar Estado e cidadão.
+          </p>
+
+          <div class="hero__actions">
+            <button class="btn btn--primary" data-scroll-target="login-card">
+              Entrar na demonstração
+            </button>
+            <button class="btn btn--ghost" data-scroll-target="journey">
+              Ver jornada do serviço
+            </button>
+          </div>
+
+          <div class="hero__metrics" aria-label="Indicadores do projeto">
+            <article>
+              <strong>50M+</strong>
+              <span>cidadãos no alcance do ecossistema</span>
+            </article>
+            <article>
+              <strong>40%</strong>
+              <span>de redução esperada em custos processuais</span>
+            </article>
+            <article>
+              <strong>5x</strong>
+              <span>mais comparecimento voluntário ao sistema</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero__panel">
+          <div class="status-card">
+            <div class="status-card__top">
+              <span class="badge badge--success">Entrega multicanal ativa</span>
+              <span class="badge">WCAG 2.1 AA</span>
+            </div>
+            <h2>Portal do cidadão com valor demonstrativo</h2>
+            <p>
+              Login simulado, comunicações recebidas, confirmação de leitura,
+              trilha de auditoria e preferências de contato.
+            </p>
+
+            <ul class="status-list">
+              <li>
+                <span class="status-list__dot"></span>
+                Autenticação inspirada no fluxo GOV.BR
+              </li>
+              <li>
+                <span class="status-list__dot"></span>
+                Comunicações oficiais com prazos e anexos
+              </li>
+              <li>
+                <span class="status-list__dot"></span>
+                Visão institucional resumida para operadores
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </header>
+
+      <main class="main-grid">
+        <section class="login-card section-card" id="login-card">
+          <div class="section-heading">
+            <span class="eyebrow">Acesso</span>
+            <h2>Entrar no DEC</h2>
+            <p>
+              Esta versão usa dados mock apenas para demonstração visual e de
+              navegação.
+            </p>
+          </div>
+
+          <div class="persona-switch" role="tablist" aria-label="Escolha de perfil">
+            <button class="persona-switch__button is-active" data-persona="citizen">
+              Cidadão
+            </button>
+            <button class="persona-switch__button" data-persona="operator">
+              Operador institucional
+            </button>
+          </div>
+
+          <form class="login-form" id="login-form">
+            <label class="field">
+              <span>CPF ou e-mail</span>
+              <input
+                type="text"
+                name="identifier"
+                placeholder="Ex.: 123.456.789-00"
+                autocomplete="username"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Senha mock</span>
+              <input
+                type="password"
+                name="password"
+                placeholder="Digite a senha de demonstração"
+                autocomplete="current-password"
+                required
+              />
+            </label>
+
+            <button class="btn btn--primary btn--block" type="submit">
+              Acessar ambiente
+            </button>
+
+            <p class="login-feedback" id="login-feedback" aria-live="polite"></p>
+          </form>
+
+          <div class="mock-users" id="mock-users"></div>
+        </section>
+
+        <section class="section-card journey-card" id="journey">
+          <div class="section-heading">
+            <span class="eyebrow">Fluxo principal</span>
+            <h2>Como a comunicação acontece</h2>
+          </div>
+
+          <div class="journey-steps">
+            <article>
+              <strong>1</strong>
+              <h3>Autenticação</h3>
+              <p>Entrada segura no portal inspirada no GOV.BR.</p>
+            </article>
+            <article>
+              <strong>2</strong>
+              <h3>Recebimento</h3>
+              <p>Entrega oficial por e-mail, SMS e push, com fallback.</p>
+            </article>
+            <article>
+              <strong>3</strong>
+              <h3>Leitura</h3>
+              <p>Ao abrir a comunicação, a leitura é registrada.</p>
+            </article>
+            <article>
+              <strong>4</strong>
+              <h3>Rastreabilidade</h3>
+              <p>AR eletrônico, prazo legal e trilha de auditoria clara.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <section class="app-shell section-card is-hidden" id="app-shell">
+        <div class="app-topbar">
+          <div>
+            <span class="eyebrow">Ambiente demonstrativo</span>
+            <h2 id="welcome-title">Olá</h2>
+          </div>
+
+          <div class="app-topbar__actions">
+            <div class="session-pill" id="session-pill"></div>
+            <button class="btn btn--ghost" id="logout-button">Sair</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <aside class="dashboard-sidebar">
+            <nav class="dashboard-nav" id="dashboard-nav"></nav>
+            <div class="trust-panel">
+              <h3>Confiança digital</h3>
+              <p>
+                Toda comunicação exibida aqui usa dados simulados, mas reflete o
+                fluxo de valor legal proposto para o DEC.
+              </p>
+            </div>
+          </aside>
+
+          <section class="dashboard-content">
+            <div class="dashboard-panel" id="view-overview"></div>
+            <div class="dashboard-panel is-hidden" id="view-communications"></div>
+            <div class="dashboard-panel is-hidden" id="view-detail"></div>
+            <div class="dashboard-panel is-hidden" id="view-preferences"></div>
+            <div class="dashboard-panel is-hidden" id="view-audit"></div>
+            <div class="dashboard-panel is-hidden" id="view-operator"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
