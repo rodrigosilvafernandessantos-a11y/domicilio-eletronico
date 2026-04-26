@@ -12,72 +12,109 @@
   </head>
   <body>
     <div class="page-shell">
-      <header class="hero">
-        <div class="hero__content">
-          <span class="eyebrow">AGU • LABORI • MVP Front-end</span>
-          <h1>Domicílio Eletrônico do Cidadão</h1>
-          <p class="hero__lead">
-            Uma experiência digital simples, acessível e juridicamente confiável
-            para aproximar Estado e cidadão.
-          </p>
 
-          <div class="hero__actions">
-            <button class="btn btn--primary" data-scroll-target="login-card">
-              Entrar na demonstração
-            </button>
-            <button class="btn btn--ghost" data-scroll-target="journey">
-              Ver jornada do serviço
-            </button>
-          </div>
-
-          <div class="hero__metrics" aria-label="Indicadores do projeto">
-            <article>
-              <strong>50M+</strong>
-              <span>cidadãos no alcance do ecossistema</span>
-            </article>
-            <article>
-              <strong>40%</strong>
-              <span>de redução esperada em custos processuais</span>
-            </article>
-            <article>
-              <strong>5x</strong>
-              <span>mais comparecimento voluntário ao sistema</span>
-            </article>
-          </div>
-        </div>
-
-        <aside class="hero__panel">
-          <div class="status-card">
-            <div class="status-card__top">
-              <span class="badge badge--success">Entrega multicanal ativa</span>
-              <span class="badge">WCAG 2.1 AA</span>
-            </div>
-            <h2>Portal do cidadão com valor demonstrativo</h2>
-            <p>
-              Login simulado, comunicações recebidas, confirmação de leitura,
-              trilha de auditoria e preferências de contato.
+      <!-- Tela 1: Página inicial -->
+      <div id="page-landing" class="page">
+        <header class="hero">
+          <div class="hero__content">
+            <span class="eyebrow">AGU • LABORI • MVP Front-end</span>
+            <h1>Domicílio Eletrônico do Cidadão</h1>
+            <p class="hero__lead">
+              Uma experiência digital simples, acessível e juridicamente confiável
+              para aproximar Estado e cidadão.
             </p>
 
-            <ul class="status-list">
-              <li>
-                <span class="status-list__dot"></span>
-                Autenticação inspirada no fluxo GOV.BR
-              </li>
-              <li>
-                <span class="status-list__dot"></span>
-                Comunicações oficiais com prazos e anexos
-              </li>
-              <li>
-                <span class="status-list__dot"></span>
-                Visão institucional resumida para operadores
-              </li>
-            </ul>
-          </div>
-        </aside>
-      </header>
+            <div class="hero__actions">
+              <button class="btn btn--primary" id="go-to-login">
+                Entrar na demonstração
+              </button>
+              <button class="btn btn--ghost" data-scroll-target="journey">
+                Ver jornada do serviço
+              </button>
+            </div>
 
-      <main class="main-grid">
+            <div class="hero__metrics" aria-label="Indicadores do projeto">
+              <article>
+                <strong>50M+</strong>
+                <span>cidadãos no alcance do ecossistema</span>
+              </article>
+              <article>
+                <strong>40%</strong>
+                <span>de redução esperada em custos processuais</span>
+              </article>
+              <article>
+                <strong>5x</strong>
+                <span>mais comparecimento voluntário ao sistema</span>
+              </article>
+            </div>
+          </div>
+
+          <aside class="hero__panel">
+            <div class="status-card">
+              <div class="status-card__top">
+                <span class="badge badge--success">Entrega multicanal ativa</span>
+                <span class="badge">WCAG 2.1 AA</span>
+              </div>
+              <h2>Portal do cidadão com valor demonstrativo</h2>
+              <p>
+                Login simulado, comunicações recebidas, confirmação de leitura,
+                trilha de auditoria e preferências de contato.
+              </p>
+
+              <ul class="status-list">
+                <li>
+                  <span class="status-list__dot"></span>
+                  Autenticação inspirada no fluxo GOV.BR
+                </li>
+                <li>
+                  <span class="status-list__dot"></span>
+                  Comunicações oficiais com prazos e anexos
+                </li>
+                <li>
+                  <span class="status-list__dot"></span>
+                  Visão institucional resumida para operadores
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </header>
+
+        <section class="section-card journey-card" id="journey">
+          <div class="section-heading">
+            <span class="eyebrow">Fluxo principal</span>
+            <h2>Como a comunicação acontece</h2>
+          </div>
+
+          <div class="journey-steps">
+            <article>
+              <strong>1</strong>
+              <h3>Autenticação</h3>
+              <p>Entrada segura no portal inspirada no GOV.BR.</p>
+            </article>
+            <article>
+              <strong>2</strong>
+              <h3>Recebimento</h3>
+              <p>Entrega oficial por e-mail, SMS e push, com fallback.</p>
+            </article>
+            <article>
+              <strong>3</strong>
+              <h3>Leitura</h3>
+              <p>Ao abrir a comunicação, a leitura é registrada.</p>
+            </article>
+            <article>
+              <strong>4</strong>
+              <h3>Rastreabilidade</h3>
+              <p>AR eletrônico, prazo legal e trilha de auditoria clara.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tela 2: Login -->
+      <div id="page-login" class="page is-hidden">
         <section class="login-card section-card" id="login-card">
+          <button class="btn btn--ghost login-back" id="back-to-landing">← Voltar</button>
+
           <div class="section-heading">
             <span class="eyebrow">Acesso</span>
             <h2>Entrar no DEC</h2>
@@ -128,39 +165,10 @@
 
           <div class="mock-users" id="mock-users"></div>
         </section>
+      </div>
 
-        <section class="section-card journey-card" id="journey">
-          <div class="section-heading">
-            <span class="eyebrow">Fluxo principal</span>
-            <h2>Como a comunicação acontece</h2>
-          </div>
-
-          <div class="journey-steps">
-            <article>
-              <strong>1</strong>
-              <h3>Autenticação</h3>
-              <p>Entrada segura no portal inspirada no GOV.BR.</p>
-            </article>
-            <article>
-              <strong>2</strong>
-              <h3>Recebimento</h3>
-              <p>Entrega oficial por e-mail, SMS e push, com fallback.</p>
-            </article>
-            <article>
-              <strong>3</strong>
-              <h3>Leitura</h3>
-              <p>Ao abrir a comunicação, a leitura é registrada.</p>
-            </article>
-            <article>
-              <strong>4</strong>
-              <h3>Rastreabilidade</h3>
-              <p>AR eletrônico, prazo legal e trilha de auditoria clara.</p>
-            </article>
-          </div>
-        </section>
-      </main>
-
-      <section class="app-shell section-card is-hidden" id="app-shell">
+      <!-- Tela 3: Ambiente demonstrativo -->
+      <section class="app-shell page is-hidden" id="app-shell">
         <div class="app-topbar">
           <div>
             <span class="eyebrow">Ambiente demonstrativo</span>
@@ -195,6 +203,7 @@
           </section>
         </div>
       </section>
+
     </div>
 
     <script src="./app.js"></script>

@@ -425,6 +425,26 @@ input {
   display: none !important;
 }
 
+.page {
+  min-height: 100vh;
+}
+
+#page-login {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 48px;
+}
+
+#page-login .login-card {
+  max-width: 520px;
+  width: 100%;
+}
+
+.login-back {
+  margin-bottom: 20px;
+}
+
 .app-shell {
   padding: 28px;
 }
@@ -495,6 +515,10 @@ input {
 }
 
 .dashboard-block + .dashboard-block {
+  margin-top: 20px;
+}
+
+.dashboard-panel > * + * {
   margin-top: 20px;
 }
 

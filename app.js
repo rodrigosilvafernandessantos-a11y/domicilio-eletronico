@@ -176,6 +176,8 @@ const state = {
 };
 
 const elements = {
+  pageLanding: document.getElementById("page-landing"),
+  pageLogin: document.getElementById("page-login"),
   loginForm: document.getElementById("login-form"),
   feedback: document.getElementById("login-feedback"),
   mockUsers: document.getElementById("mock-users"),
@@ -202,11 +204,34 @@ const viewRegistry = [
 ];
 
 function init() {
+  bindGoToLogin();
+  bindBackToLanding();
   bindScrollButtons();
   bindPersonaSwitch();
   bindLogin();
   bindLogout();
   renderMockUsers();
+}
+
+function showPage(name) {
+  elements.pageLanding.classList.toggle("is-hidden", name !== "landing");
+  elements.pageLogin.classList.toggle("is-hidden", name !== "login");
+  elements.appShell.classList.toggle("is-hidden", name !== "app");
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function bindGoToLogin() {
+  document.getElementById("go-to-login").addEventListener("click", () => {
+    showPage("login");
+  });
+}
+
+function bindBackToLanding() {
+  document.getElementById("back-to-landing").addEventListener("click", () => {
+    resetFeedback();
+    elements.loginForm.reset();
+    showPage("landing");
+  });
 }
 
 function bindScrollButtons() {
@@ -255,9 +280,8 @@ function bindLogin() {
     state.currentUser = account;
     state.selectedCommunicationId = account.communications?.[0]?.id || null;
     state.currentView = "overview";
-    showFeedback("Login realizado com sucesso no ambiente demonstrativo.", "success");
     renderApp();
-    elements.appShell.scrollIntoView({ behavior: "smooth", block: "start" });
+    showPage("app");
   });
 }
 
@@ -266,9 +290,9 @@ function bindLogout() {
     state.currentUser = null;
     state.currentView = "overview";
     state.selectedCommunicationId = null;
-    elements.appShell.classList.add("is-hidden");
     elements.loginForm.reset();
-    showFeedback("Sessão encerrada.", "success");
+    resetFeedback();
+    showPage("landing");
   });
 }
 
@@ -296,7 +320,6 @@ function renderMockUsers() {
 function renderApp() {
   if (!state.currentUser) return;
 
-  elements.appShell.classList.remove("is-hidden");
   elements.welcomeTitle.textContent = `${getGreeting()}, ${state.currentUser.name.split(" ")[0]}`;
   elements.sessionPill.textContent = `${state.currentUser.roleLabel} • Conta ${state.currentUser.govLevel}`;
 
