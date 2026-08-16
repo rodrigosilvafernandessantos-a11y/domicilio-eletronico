@@ -11,152 +11,112 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Idioma / Language">
+      <button type="button" class="lang-btn" data-lang="pt">PT</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+
     <div class="page-shell">
 
       <!-- Tela 1: Página inicial -->
       <div id="page-landing" class="page">
         <header class="hero">
           <div class="hero__content">
-            <span class="eyebrow">AGU • LABORI • MVP Front-end</span>
+            <span class="eyebrow" data-i18n="ui.landing.eyebrow">AGU • LABORI • MVP Front-end</span>
             <h1>Domicílio Eletrônico do Cidadão</h1>
-            <p class="hero__lead">
+            <p class="hero__lead" data-i18n="ui.landing.heroLead">
               Uma experiência digital simples, acessível e juridicamente confiável
               para aproximar Estado e cidadão.
             </p>
 
             <div class="hero__actions">
-              <button class="btn btn--primary" id="go-to-login">
+              <button class="btn btn--primary" id="go-to-login" data-i18n="ui.landing.actionPrimary">
                 Entrar na demonstração
               </button>
-              <button class="btn btn--ghost" data-scroll-target="journey">
+              <button class="btn btn--ghost" data-scroll-target="journey" data-i18n="ui.landing.actionSecondary">
                 Ver jornada do serviço
               </button>
             </div>
 
-            <div class="hero__metrics" aria-label="Indicadores do projeto">
-              <article>
-                <strong>50M+</strong>
-                <span>cidadãos no alcance do ecossistema</span>
-              </article>
-              <article>
-                <strong>40%</strong>
-                <span>de redução esperada em custos processuais</span>
-              </article>
-              <article>
-                <strong>5x</strong>
-                <span>mais comparecimento voluntário ao sistema</span>
-              </article>
-            </div>
+            <div class="hero__metrics" aria-label="Indicadores do projeto" id="heroMetrics"></div>
           </div>
 
           <aside class="hero__panel">
             <div class="status-card">
               <div class="status-card__top">
-                <span class="badge badge--success">Entrega multicanal ativa</span>
-                <span class="badge">WCAG 2.1 AA</span>
+                <span class="badge badge--success" data-i18n="ui.landing.panelBadgeSuccess">Entrega multicanal ativa</span>
+                <span class="badge" data-i18n="ui.landing.panelBadgeWcag">WCAG 2.1 AA</span>
               </div>
-              <h2>Portal do cidadão com valor demonstrativo</h2>
-              <p>
+              <h2 data-i18n="ui.landing.panelTitle">Portal do cidadão com valor demonstrativo</h2>
+              <p data-i18n="ui.landing.panelText">
                 Login simulado, comunicações recebidas, confirmação de leitura,
                 trilha de auditoria e preferências de contato.
               </p>
 
-              <ul class="status-list">
-                <li>
-                  <span class="status-list__dot"></span>
-                  Autenticação inspirada no fluxo GOV.BR
-                </li>
-                <li>
-                  <span class="status-list__dot"></span>
-                  Comunicações oficiais com prazos e anexos
-                </li>
-                <li>
-                  <span class="status-list__dot"></span>
-                  Visão institucional resumida para operadores
-                </li>
-              </ul>
+              <ul class="status-list" id="statusList"></ul>
             </div>
           </aside>
         </header>
 
         <section class="section-card journey-card" id="journey">
           <div class="section-heading">
-            <span class="eyebrow">Fluxo principal</span>
-            <h2>Como a comunicação acontece</h2>
+            <span class="eyebrow" data-i18n="ui.landing.journeyEyebrow">Fluxo principal</span>
+            <h2 data-i18n="ui.landing.journeyTitle">Como a comunicação acontece</h2>
           </div>
 
-          <div class="journey-steps">
-            <article>
-              <strong>1</strong>
-              <h3>Autenticação</h3>
-              <p>Entrada segura no portal inspirada no GOV.BR.</p>
-            </article>
-            <article>
-              <strong>2</strong>
-              <h3>Recebimento</h3>
-              <p>Entrega oficial por e-mail, SMS e push, com fallback.</p>
-            </article>
-            <article>
-              <strong>3</strong>
-              <h3>Leitura</h3>
-              <p>Ao abrir a comunicação, a leitura é registrada.</p>
-            </article>
-            <article>
-              <strong>4</strong>
-              <h3>Rastreabilidade</h3>
-              <p>AR eletrônico, prazo legal e trilha de auditoria clara.</p>
-            </article>
-          </div>
+          <div class="journey-steps" id="journeySteps"></div>
         </section>
       </div>
 
       <!-- Tela 2: Login -->
       <div id="page-login" class="page is-hidden">
         <section class="login-card section-card" id="login-card">
-          <button class="btn btn--ghost login-back" id="back-to-landing">← Voltar</button>
+          <button class="btn btn--ghost login-back" id="back-to-landing" data-i18n="ui.login.back">← Voltar</button>
 
           <div class="section-heading">
-            <span class="eyebrow">Acesso</span>
-            <h2>Entrar no DEC</h2>
-            <p>
+            <span class="eyebrow" data-i18n="ui.login.eyebrow">Acesso</span>
+            <h2 data-i18n="ui.login.title">Entrar no DEC</h2>
+            <p data-i18n="ui.login.text">
               Esta versão usa dados mock apenas para demonstração visual e de
               navegação.
             </p>
           </div>
 
           <div class="persona-switch" role="tablist" aria-label="Escolha de perfil">
-            <button class="persona-switch__button is-active" data-persona="citizen">
+            <button class="persona-switch__button is-active" data-persona="citizen" data-i18n="ui.login.personaCitizen">
               Cidadão
             </button>
-            <button class="persona-switch__button" data-persona="operator">
+            <button class="persona-switch__button" data-persona="operator" data-i18n="ui.login.personaOperator">
               Operador institucional
             </button>
           </div>
 
           <form class="login-form" id="login-form">
             <label class="field">
-              <span>CPF ou e-mail</span>
+              <span data-i18n="ui.login.idLabel">CPF ou e-mail</span>
               <input
                 type="text"
                 name="identifier"
                 placeholder="Ex.: 123.456.789-00"
+                data-i18n-placeholder="ui.login.idPlaceholder"
                 autocomplete="username"
                 required
               />
             </label>
 
             <label class="field">
-              <span>Senha mock</span>
+              <span data-i18n="ui.login.passwordLabel">Senha mock</span>
               <input
                 type="password"
                 name="password"
                 placeholder="Digite a senha de demonstração"
+                data-i18n-placeholder="ui.login.passwordPlaceholder"
                 autocomplete="current-password"
                 required
               />
             </label>
 
-            <button class="btn btn--primary btn--block" type="submit">
+            <button class="btn btn--primary btn--block" type="submit" data-i18n="ui.login.submit">
               Acessar ambiente
             </button>
 
@@ -171,13 +131,13 @@
       <section class="app-shell page is-hidden" id="app-shell">
         <div class="app-topbar">
           <div>
-            <span class="eyebrow">Ambiente demonstrativo</span>
+            <span class="eyebrow" data-i18n="ui.app.topbarEyebrow">Ambiente demonstrativo</span>
             <h2 id="welcome-title">Olá</h2>
           </div>
 
           <div class="app-topbar__actions">
             <div class="session-pill" id="session-pill"></div>
-            <button class="btn btn--ghost" id="logout-button">Sair</button>
+            <button class="btn btn--ghost" id="logout-button" data-i18n="ui.app.logout">Sair</button>
           </div>
         </div>
 
@@ -185,8 +145,8 @@
           <aside class="dashboard-sidebar">
             <nav class="dashboard-nav" id="dashboard-nav"></nav>
             <div class="trust-panel">
-              <h3>Confiança digital</h3>
-              <p>
+              <h3 data-i18n="ui.app.trustTitle">Confiança digital</h3>
+              <p data-i18n="ui.app.trustText">
                 Toda comunicação exibida aqui usa dados simulados, mas reflete o
                 fluxo de valor legal proposto para o DEC.
               </p>
@@ -206,6 +166,7 @@
 
     </div>
 
+    <script src="./i18n.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>
